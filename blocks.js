@@ -1,5 +1,6 @@
 // Pure parsing / transformation logic (no vscode dependency, testable with node).
-const BLOCK_RE = /^\s*#\s*@block\s+(\S+)/;
+const BLOCK_RE = /^\s*#\s*@block\s+(\S+)(.*)$/;
+const DANGER_RE = /(^|\s)@danger(\s|$)/;
 const END_RE = /^\s*#\s*@end\b/;
 const ACTIVE_VAR_RE = /^\s*(export\s+)?[A-Za-z_][A-Za-z0-9_.-]*\s*=/;
 const DISABLED_VAR_RE = /^(\s*)#\s*((export\s+)?[A-Za-z_][A-Za-z0-9_.-]*\s*=.*)$/;
@@ -23,7 +24,7 @@ function openQuote(assignment) {
 }
 
 /**
- * Parse "# @block group:name" ... "# @end" blocks.
+ * Parse "# @block group:name [@danger]" ... "# @end" blocks.
  * Each var is { line, lines: [first..last], enabled } — multi-line quoted values span several lines.
  * A block that is not closed by "# @end" (EOF or another "# @block" comes first) gets
  * state 'unclosed' and no vars, so it can never be toggled.
@@ -50,6 +51,7 @@ function parse(lines) {
         group: idx > 0 ? id.slice(0, idx) : null,
         name: idx > 0 ? id.slice(idx + 1) : id,
         line: i,
+        danger: DANGER_RE.test(m[2]),
         vars: [],
       };
       continue;

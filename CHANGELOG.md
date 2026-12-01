@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.3.0
+- New: `# @block group:name @danger` marks a block as dangerous (e.g. production). Enabling it asks for confirmation; it shows a ❗ in the switcher, the CodeLens and the status bar, and the status bar item turns red while it is active.
+
 ## 1.2.2
 - README: show a screenshot of the example next to the code (stacks below it on narrow screens).
 

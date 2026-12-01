@@ -72,4 +72,10 @@ const toggle = (src, id, on) => {
 // 3. Any number of spaces after "#" is recognised as a disabled variable.
 assert.strictEqual(toggle('# @block d\n#  DEBUG=1\n#\tTRACE=1\n# @end', 'd', true), '# @block d\nDEBUG=1\nTRACE=1\n# @end');
 
+// @danger flag
+{
+  const bs = parse(['# @block db:prod @danger', '# DB=1', '# @end', '# @block db:dev', 'DB=2', '# @end', '# @block x  @dangerous', '# @end']);
+  assert.deepStrictEqual(bs.map(b => [b.id, b.danger]), [['db:prod', true], ['db:dev', false], ['x', false]]);
+}
+
 console.log('ALL TESTS PASSED');
