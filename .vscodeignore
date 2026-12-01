@@ -3,3 +3,4 @@ test.js
 *.vsix
 .git/**
 .gitignore
+images/**

@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.2
+- README: show a screenshot of the example next to the code (stacks below it on narrow screens).
+
 ## 1.2.1
 - README: add Marketplace and GitHub badges (version, installs, rating, license, last commit, issues).
 

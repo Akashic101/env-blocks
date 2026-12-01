@@ -15,6 +15,11 @@
 
 Switch between blocks in `.env` files (databases, API endpoints, environments, …) by commenting them in and out.
 
+<table align="left">
+<tr><th>Your <code>.env</code></th></tr>
+<tr>
+<td>
+
 ```bash
 # @block database:local
 # DB_HOST="localhost"
@@ -45,6 +50,14 @@ API_KEY="sk_test_123"
 # VERBOSE=true
 # @end
 ```
+
+</td>
+</tr>
+</table>
+
+<img src="images/example.png" align="left" width="386" alt="The example .env in VS Code with Use / Disable buttons above each block">
+
+<br clear="left">
 
 - `# @block group:name` … `# @end` marks a block. A block without its `# @end` is ignored and shows a warning. Blocks in the same group act like radio buttons — enabling `database:local` disables `database:staging`.
 - A block without a group (`# @block debug`) is a plain on/off toggle.
