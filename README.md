@@ -2,6 +2,15 @@
   <img src="icon.png" alt="Env Blocks logo" width="128">
 </p>
 
+<p align="center">
+  <a href="https://marketplace.visualstudio.com/items?itemName=DavidMoll.env-blocks"><img src="https://vsmarketplacebadges.dev/version-short/DavidMoll.env-blocks.svg?label=marketplace" alt="Marketplace version"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=DavidMoll.env-blocks"><img src="https://vsmarketplacebadges.dev/installs-short/DavidMoll.env-blocks.svg" alt="Installs"></a>
+  <a href="https://marketplace.visualstudio.com/items?itemName=DavidMoll.env-blocks&ssr=false#review-details"><img src="https://vsmarketplacebadges.dev/rating-short/DavidMoll.env-blocks.svg" alt="Rating"></a>
+  <a href="https://github.com/Akashic101/env-blocks/blob/master/LICENSE"><img src="https://img.shields.io/github/license/Akashic101/env-blocks" alt="License"></a>
+  <a href="https://github.com/Akashic101/env-blocks/commits/master"><img src="https://img.shields.io/github/last-commit/Akashic101/env-blocks" alt="Last commit"></a>
+  <a href="https://github.com/Akashic101/env-blocks/issues"><img src="https://img.shields.io/github/issues/Akashic101/env-blocks" alt="Open issues"></a>
+</p>
+
 # Env Blocks
 
 Switch between blocks in `.env` files (databases, API endpoints, environments, …) by commenting them in and out.

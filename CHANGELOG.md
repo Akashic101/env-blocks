@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.2.1
+- README: add Marketplace and GitHub badges (version, installs, rating, license, last commit, issues).
+
 ## 1.2.0
 - Fix: a block without `# @end` is now ignored (shown with a warning) instead of swallowing every variable below it.
 - Fix: multi-line quoted values (e.g. private keys) are commented in/out as a whole.
