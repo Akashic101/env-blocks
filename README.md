@@ -37,9 +37,9 @@ API_KEY="sk_test_123"
 # @end
 ```
 
-- `# @block group:name` … `# @end` marks a block. Blocks in the same group act like radio buttons — enabling `database:local` disables `database:staging`.
+- `# @block group:name` … `# @end` marks a block. A block without its `# @end` is ignored and shows a warning. Blocks in the same group act like radio buttons — enabling `database:local` disables `database:staging`.
 - A block without a group (`# @block debug`) is a plain on/off toggle.
-- Only `KEY=value` lines are toggled; ordinary comments stay untouched.
+- Only `KEY=value` lines are toggled (including multi-line quoted values); ordinary comments stay untouched.
 
 **Switching:** the status bar item per group, the buttons above each `# @block` line, or the command "Env Blocks: Switch Block".
 

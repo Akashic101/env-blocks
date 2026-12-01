@@ -2,9 +2,11 @@ const vscode = require('vscode');
 const path = require('path');
 const { parse, computeChanges } = require('./blocks');
 
+// `.env`, `.env.local`, `.env.production`, `prod.env`, … — but not `.envrc` (direnv shell script).
+const ENV_GLOB = '**/{.env,.env.*,*.env}';
 const isEnvDoc = doc => {
   const base = path.basename(doc.uri.fsPath);
-  return base.startsWith('.env') || base.endsWith('.env');
+  return base === '.env' || base.startsWith('.env.') || base.endsWith('.env');
 };
 const docLines = doc => Array.from({ length: doc.lineCount }, (_, i) => doc.lineAt(i).text);
 
@@ -42,6 +44,9 @@ function activate(context) {
       if (!isEnvDoc(doc)) return [];
       return parse(docLines(doc)).flatMap(b => {
         const range = new vscode.Range(b.line, 0, b.line, 0);
+        if (b.state === 'unclosed') {
+          return [new vscode.CodeLens(range, { title: '$(warning) missing "# @end" — block ignored', command: '' })];
+        }
         const label = { on: 'active', off: 'inactive', partial: 'partially active', empty: 'no variables' }[b.state];
         const enable = b.state !== 'on';
         return [
@@ -56,26 +61,31 @@ function activate(context) {
     },
   };
   context.subscriptions.push(
-    vscode.languages.registerCodeLensProvider([{ pattern: '**/.env*' }, { pattern: '**/*.env' }], lensProvider)
+    vscode.languages.registerCodeLensProvider({ pattern: ENV_GLOB }, lensProvider)
   );
 
   // ---- Status bar: one item per group (+ one for ungrouped blocks) ----
-  let items = [];
+  // Items are kept per group and updated in place (no flicker); refreshes are debounced.
+  const items = new Map();
   let refreshing = Promise.resolve();
-  const refresh = () => (refreshing = refreshing.then(async () => {
-    items.forEach(i => i.dispose());
-    items = [];
+  const doRefresh = () => (refreshing = refreshing.then(async () => {
     const doc = await resolveEnvDoc();
-    if (!doc) return;
-    const blocks = parse(docLines(doc));
+    const blocks = doc ? parse(docLines(doc)).filter(b => b.state !== 'unclosed') : [];
     const groups = new Map();
     for (const b of blocks) {
       const g = b.group || '';
       if (!groups.has(g)) groups.set(g, []);
       groups.get(g).push(b);
     }
+    for (const [g, item] of items) {
+      if (!groups.has(g)) { item.dispose(); items.delete(g); }
+    }
     for (const [g, bs] of groups) {
-      const item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
+      let item = items.get(g);
+      if (!item) {
+        item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 50);
+        items.set(g, item);
+      }
       if (g) {
         const active = bs.filter(b => b.state === 'on').map(b => b.name);
         item.text = `$(database) ${g}: ${active.length ? active.join('+') : 'none'}`;
@@ -85,21 +95,25 @@ function activate(context) {
       item.tooltip = `${path.basename(doc.uri.fsPath)} — click to switch`;
       item.command = { command: 'envBlocks.switch', title: 'Switch', arguments: [g] };
       item.show();
-      items.push(item);
     }
   }).catch(err => console.error('[env-blocks]', err)));
 
+  let timer;
+  const refresh = () => {
+    clearTimeout(timer);
+    timer = setTimeout(doRefresh, 200);
+  };
+
   context.subscriptions.push(
     vscode.commands.registerCommand('envBlocks.set', async (uri, id, enable) => {
+      // The resulting text change / save events update CodeLens and status bar.
       await setBlock(uri, id, enable);
-      changed.fire();
-      refresh();
     }),
 
     vscode.commands.registerCommand('envBlocks.switch', async group => {
       const doc = await resolveEnvDoc();
       if (!doc) return vscode.window.showWarningMessage('Env Blocks: no .env file found.');
-      let blocks = parse(docLines(doc));
+      let blocks = parse(docLines(doc)).filter(b => b.state !== 'unclosed');
       if (typeof group === 'string') blocks = blocks.filter(b => (b.group || '') === group);
       if (!blocks.length) return vscode.window.showInformationMessage('Env Blocks: no "# @block" markers found.');
       const pick = await vscode.window.showQuickPick(
@@ -123,14 +137,14 @@ function activate(context) {
     vscode.workspace.onDidSaveTextDocument(d => { if (isEnvDoc(d)) refresh(); }),
     vscode.window.onDidChangeActiveTextEditor(() => refresh()),
     vscode.workspace.onDidChangeConfiguration(e => { if (e.affectsConfiguration('envBlocks')) refresh(); }),
-    { dispose: () => items.forEach(i => i.dispose()) }
+    { dispose: () => { clearTimeout(timer); items.forEach(i => i.dispose()); items.clear(); } }
   );
 
-  const watcher = vscode.workspace.createFileSystemWatcher('**/.env*');
+  const watcher = vscode.workspace.createFileSystemWatcher(ENV_GLOB);
   watcher.onDidChange(refresh); watcher.onDidCreate(refresh); watcher.onDidDelete(refresh);
   context.subscriptions.push(watcher);
 
-  refresh();
+  doRefresh();
 }
 
 function deactivate() {}

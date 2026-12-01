@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.2.0
+- Fix: a block without `# @end` is now ignored (shown with a warning) instead of swallowing every variable below it.
+- Fix: multi-line quoted values (e.g. private keys) are commented in/out as a whole.
+- Fix: `#  KEY=value` with more than one space after `#` is recognised.
+- `.envrc` is no longer treated as an env file; `*.env` files now also update the status bar on external changes.
+- Status bar updates are debounced and no longer flicker while typing.
+
 ## 0.1.1
 - README: add logo and a more general, multi-line example.
 
