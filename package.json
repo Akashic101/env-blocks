@@ -1,0 +1,31 @@
+{
+  "name": "env-blocks",
+  "displayName": "Env Blocks",
+  "description": "Switch between blocks in .env files (e.g. databases) by commenting them in/out.",
+  "publisher": "local",
+  "version": "0.1.0",
+  "engines": { "vscode": "^1.80.0" },
+  "categories": ["Other"],
+  "activationEvents": ["onStartupFinished"],
+  "main": "./extension.js",
+  "contributes": {
+    "commands": [
+      { "command": "envBlocks.switch", "title": "Env Blocks: Switch Block" }
+    ],
+    "configuration": {
+      "title": "Env Blocks",
+      "properties": {
+        "envBlocks.file": {
+          "type": "string",
+          "default": ".env",
+          "description": "Env file (relative to the first workspace folder) used by the status bar when no .env file is the active editor."
+        },
+        "envBlocks.autoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Save the file immediately after switching so running tools see the change."
+        }
+      }
+    }
+  }
+}
