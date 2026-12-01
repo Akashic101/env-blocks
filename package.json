@@ -2,7 +2,7 @@
   "name": "env-blocks",
   "displayName": "Env Blocks",
   "description": "Switch between blocks in .env files (e.g. databases) by commenting them in/out.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "publisher": "DavidMoll",
   "license": "MIT",
   "icon": "icon.png",

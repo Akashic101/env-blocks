@@ -1,18 +1,43 @@
+<p align="center">
+  <img src="icon.png" alt="Env Blocks logo" width="128">
+</p>
+
 # Env Blocks
 
-Switch between blocks in `.env` files (databases, environments, …) by commenting them in and out.
+Switch between blocks in `.env` files (databases, API endpoints, environments, …) by commenting them in and out.
 
 ```bash
-# @block supabase:dev-01
-# SUPABASE_URL="https://sb.01.example"
+# @block database:local
+# DB_HOST="localhost"
+# DB_PORT=5432
+# DB_USER="dev"
+# DB_PASSWORD="dev"
 # @end
 
-# @block supabase:dev-02
-SUPABASE_URL="https://sb.02.example"
+# @block database:staging
+DB_HOST="db.staging.example.com"
+DB_PORT=5432
+DB_USER="app"
+DB_PASSWORD="staging-secret"
+# @end
+
+# @block api:sandbox
+API_URL="https://sandbox.api.example.com"
+API_KEY="sk_test_123"
+# @end
+
+# @block api:production
+# API_URL="https://api.example.com"
+# API_KEY="sk_live_456"
+# @end
+
+# @block debug
+# LOG_LEVEL="debug"
+# VERBOSE=true
 # @end
 ```
 
-- `# @block group:name` … `# @end` marks a block. Blocks in the same group act like radio buttons.
+- `# @block group:name` … `# @end` marks a block. Blocks in the same group act like radio buttons — enabling `database:local` disables `database:staging`.
 - A block without a group (`# @block debug`) is a plain on/off toggle.
 - Only `KEY=value` lines are toggled; ordinary comments stay untouched.
 
