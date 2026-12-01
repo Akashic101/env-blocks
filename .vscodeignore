@@ -1,3 +1,5 @@
 test.js
 .vscodeignore
 *.vsix
+.git/**
+.gitignore

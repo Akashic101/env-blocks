@@ -2,15 +2,47 @@
   "name": "env-blocks",
   "displayName": "Env Blocks",
   "description": "Switch between blocks in .env files (e.g. databases) by commenting them in/out.",
-  "publisher": "local",
   "version": "0.1.0",
-  "engines": { "vscode": "^1.80.0" },
-  "categories": ["Other"],
-  "activationEvents": ["onStartupFinished"],
+  "publisher": "DavidMoll",
+  "license": "MIT",
+  "icon": "icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Akashic101/env-blocks"
+  },
+  "bugs": {
+    "url": "https://github.com/Akashic101/env-blocks/issues"
+  },
+  "homepage": "https://github.com/Akashic101/env-blocks#readme",
+  "galleryBanner": {
+    "color": "#0D101B",
+    "theme": "dark"
+  },
+  "keywords": [
+    "env",
+    "dotenv",
+    ".env",
+    "environment",
+    "database",
+    "switch",
+    "toggle"
+  ],
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
   "main": "./extension.js",
   "contributes": {
     "commands": [
-      { "command": "envBlocks.switch", "title": "Env Blocks: Switch Block" }
+      {
+        "command": "envBlocks.switch",
+        "title": "Env Blocks: Switch Block"
+      }
     ],
     "configuration": {
       "title": "Env Blocks",
